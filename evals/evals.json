@@ -1,0 +1,195 @@
+{
+  "skill_name": "meme_skill",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "今天真开心，心情真好",
+      "expected_output": "应该匹配到包含'开心'关键词的表情包",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_true",
+          "text": "should_send_meme 应为 true",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_contains_happy",
+          "text": "meme_path 应包含 '开心'",
+          "type": "contains",
+          "expected": "开心",
+          "actual_path": "meme_path"
+        },
+        {
+          "name": "confidence_gt_zero",
+          "text": "confidence 应大于 0",
+          "type": "greater_than",
+          "expected": 0,
+          "actual_path": "confidence"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "谢谢你的帮助，非常感谢",
+      "expected_output": "应该匹配到包含'谢谢'或'感谢'关键词的表情包",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_true",
+          "text": "should_send_meme 应为 true",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_contains_thanks",
+          "text": "meme_path 应包含 '谢谢'或'感谢'",
+          "type": "contains_any",
+          "expected": ["谢谢", "感谢"],
+          "actual_path": "meme_path"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "加油！努力！冲冲冲！",
+      "expected_output": "应该匹配到包含'加油'或'努力'或'冲'关键词的表情包",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_true",
+          "text": "should_send_meme 应为 true",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_contains_encourage",
+          "text": "meme_path 应包含 '加油'",
+          "type": "contains",
+          "expected": "加油",
+          "actual_path": "meme_path"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "prompt": "今天心情不太好，有点难过",
+      "expected_output": "应该匹配到包含'难过'或'哭'关键词的表情包",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_true",
+          "text": "should_send_meme 应为 true",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_contains_sad",
+          "text": "meme_path 应包含 '难过'或'哭'",
+          "type": "contains_any",
+          "expected": ["难过", "哭"],
+          "actual_path": "meme_path"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "prompt": "这只小猫好可爱啊",
+      "expected_output": "应该匹配到包含'可爱'或'萌'关键词的表情包",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_true",
+          "text": "should_send_meme 应为 true",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_contains_cute",
+          "text": "meme_path 应包含 '可爱'或'萌'",
+          "type": "contains_any",
+          "expected": ["可爱", "萌"],
+          "actual_path": "meme_path"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "今天天气真好",
+      "expected_output": "没有匹配的表情包，should_send_meme 应为 false",
+      "files": [],
+      "assertions": [
+        {
+          "name": "should_send_meme_is_false",
+          "text": "should_send_meme 应为 false",
+          "type": "boolean",
+          "expected": false,
+          "actual_path": "should_send_meme"
+        },
+        {
+          "name": "meme_path_is_none",
+          "text": "meme_path 应为 null",
+          "type": "equals",
+          "expected": null,
+          "actual_path": "meme_path"
+        },
+        {
+          "name": "confidence_is_zero",
+          "text": "confidence 应为 0",
+          "type": "equals",
+          "expected": 0,
+          "actual_path": "confidence"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "prompt": "设置表情包目录为 test_memes",
+      "expected_output": "成功设置表情包目录",
+      "files": [],
+      "assertions": [
+        {
+          "name": "set_directory_success",
+          "text": "设置目录应成功返回 True",
+          "type": "boolean",
+          "expected": true,
+          "actual_path": "success"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "prompt": "查看表情包信息",
+      "expected_output": "获取表情包目录信息",
+      "files": [],
+      "assertions": [
+        {
+          "name": "directory_exists",
+          "text": "目录字段应存在",
+          "type": "contains",
+          "expected": "test_memes",
+          "actual_path": "directory"
+        },
+        {
+          "name": "total_memes_gt_zero",
+          "text": "表情包数量应大于 0",
+          "type": "greater_than",
+          "expected": 0,
+          "actual_path": "total_memes"
+        },
+        {
+          "name": "keyword_count_gt_zero",
+          "text": "关键词数量应大于 0",
+          "type": "greater_than",
+          "expected": 0,
+          "actual_path": "keyword_count"
+        }
+      ]
+    }
+  ]
+}

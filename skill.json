@@ -1,0 +1,66 @@
+{
+  "name": "meme_skill",
+  "display_name": "表情包自动发送技能",
+  "description": "根据用户发送的文字内容自动匹配并发送合适的表情包",
+  "version": "1.0.0",
+  "author": "MemeSkill",
+  "entry_point": "meme_skill.py",
+  "class_name": "MemeSkill",
+  "required_permissions": [],
+  "config": {
+    "meme_directory": {
+      "type": "string",
+      "description": "表情包存放目录路径",
+      "required": true
+    }
+  },
+  "triggers": [
+    {
+      "type": "message_received",
+      "description": "当收到文字消息时触发",
+      "handler": "process_message"
+    }
+  ],
+  "actions": [
+    {
+      "name": "set_meme_directory",
+      "description": "设置表情包目录",
+      "parameters": [
+        {
+          "name": "directory",
+          "type": "string",
+          "description": "表情包目录路径"
+        }
+      ]
+    },
+    {
+      "name": "match_meme",
+      "description": "根据文字匹配表情包",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "输入文本"
+        }
+      ]
+    },
+    {
+      "name": "get_meme_info",
+      "description": "获取表情包信息"
+    }
+  ],
+  "outputs": {
+    "should_send_meme": {
+      "type": "boolean",
+      "description": "是否应该发送表情包"
+    },
+    "meme_path": {
+      "type": "string",
+      "description": "匹配到的表情包路径"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "匹配置信度(0-1)"
+    }
+  }
+}
